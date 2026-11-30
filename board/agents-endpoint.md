@@ -6,8 +6,8 @@ milestone: v1
 priority: core
 needs: cpu
 size: medium
-status: blocked
-owner: spartacosan
+status: doing
+owner: psyberLC
 depends_on: [contract-interface, contract-harness-catalogue]
 touches:
   - "solarbench/agents/endpoint.py"
