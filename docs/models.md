@@ -38,4 +38,4 @@ Reasoning if it wishes, then a JSON object: a tool pose in the base frame, or `{
 - Per call, on the policy and in the `log=` file: wall time, tokens read, cached and written as the server reports them, whether the reply could be read, and whether it was the second ask. The log also keeps the reply, the reasoning text and the command. Writing these into the episode records is `contract-result-fields`.
 - Per run: the model name, the sampling settings, reasoning on or off, the encoding, and whether the endpoint was on this machine or elsewhere. Not the address.
 
-Requests for all environments whose queue is empty go out at the same time. The adapter waits a minute for a server it cannot reach. An error the server answers with stops the run: that is not scored as a failure of the model.
+Requests for all environments whose queue is empty go out at the same time. The adapter waits a minute for a server it cannot reach, and up to ten times (`Retry-After`, else 30 s) for one that answers 429 Too Many Requests. Any other error the server answers with stops the run: that is not scored as a failure of the model.
