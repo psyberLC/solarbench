@@ -9,5 +9,9 @@ def make_oracle(task: str, env, **kwargs):
     if task.startswith("SolarBench-T3-"):
         from .clamp_oracle import ClampOracle
 
-        return ClampOracle(env)
+        if "-R2-" not in task:
+            return ClampOracle(env)
+        from solarbench.tasks.actions import PoseOracle  # profile R2: the same steps, sent as tool poses
+
+        return PoseOracle(ClampOracle(env), env)
     raise KeyError(f"no oracle for {task}")
