@@ -6,8 +6,8 @@ milestone: v1
 priority: core
 needs: gpu
 size: medium
-status: todo
-owner: ""
+status: doing
+owner: psyberLC
 depends_on: [sim-obs-channels]
 touches:
   - "solarbench/tasks/actions.py"
@@ -16,6 +16,7 @@ touches:
   - "solarbench/tasks/__init__.py"
   - "tests/test_actions.py"
   - "docs/tasks.md"
+  - "solarbench/oracle/__init__.py"
 done_when:
   - "tools/check.sh --gpu"
   - ".venv/bin/python -m pytest -q tests/test_actions.py"
