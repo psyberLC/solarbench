@@ -6,8 +6,8 @@ milestone: v1
 priority: core
 needs: gpu
 size: small
-status: todo
-owner: ""
+status: doing
+owner: psyberLC
 depends_on: [contract-policy-inputs, sim-obs-channels]
 touches:
   - "scripts/evaluate.py"
