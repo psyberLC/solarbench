@@ -8,6 +8,46 @@ python tools/board.py          # status: what is ready, what is waiting, who hol
 python tools/board.py check    # validate; fails if your item touches files another claimed item holds
 ```
 
+## Where to start
+The board holds everything from an hour of reading to an open research question. This is a reading order by what you have to give, with one line on what each item asks of you. It is not the status: `python tools/board.py` says what is taken or done, and each item's own file says exactly when it is finished.
+
+**An hour or two, no compute.** Reading carefully and writing it down.
+- `sources-check`: open every cited datasheet and standard and confirm the number is still there.
+- `field-watch`: add this week's relevant results to the [map of the field](../docs/field.md).
+- `deps-watch`: read the simulator stack's release notes for anything that touches contact or friction.
+- `eval-own-entries`: write down how the maintainers' own entries are made.
+- `paper-validity`: one paragraph on what a score here lets a reader claim, with the work each design choice rests on.
+
+**An afternoon, with a laptop or one GPU.** Small and checkable.
+- `audit-cross-gpu`: run the oracle on your card and add its row. The quickest way to contribute a result.
+- `audit-degenerate`: policies that do nothing useful must score nothing.
+- `audit-invariance`: the score must not move with the time step or the batch size.
+- `specs-trace`: a test that every physical value names a source.
+- `contract-result-fields`, `contract-rankable`: make a result file say how it was made.
+- `atlas-coverage`, `eval-tracker`: two figures, from data that is already here.
+- `sim-fast-friction-guard`, `infra-throughput-figures`, `infra-fork-claims`: loose ends with a clear finish.
+
+**About a day.** Builds something others will use.
+- `audit-readback`: prove that every configured physical value reached the engine.
+- `assets-enclosure`: an enclosure with a hinged door and a latch, from datasheet values.
+- `sim-cameras`, `sim-difficulty-dial`: images for models that see, and the dial that turns a pass or fail into a margin.
+- `atlas-second-coder`, `atlas-sources`: code the task list independently, or fill the subsystems it is missing. No compute, and it takes judgement.
+- `specs-keys`, `infra-container`, `infra-open-robots`: make sources resolvable by a script, and make the benchmark run on a cluster and from openly licensed robot models.
+
+**Several days, on the way to the first experiment.**
+- `sim-ur-connector`: the connector on the arm, so one body does both tasks.
+- `sim-door-task`: opening an enclosure, the most common contact skill in the atlas.
+- `sim-guarded-skills`, `agents-skill-tools`: the rung where a model says what to do and how hard.
+- `agents-serve`, `eval-v1-matrix`: serve the models and run the matrix. Needs a large GPU or a cluster.
+
+**Open questions.** Larger tracks where taste matters more than hours. Whoever takes one cuts it into items first.
+- *Understanding:* `open-backend-gap` (why two physics engines disagree on tight contact), `open-harness-sensitivity` (how much of a score is the way the model was asked), `open-human-baseline` (what the interface lets anybody do), `open-body-screen` (which robots can physically do each task, with no policy at all).
+- *Compute:* `open-rl-baseline` (can these tasks be learned at all), `open-vla-baselines`, `open-hidden-split`.
+- *Scope:* `open-task-families`, `open-contact-sensing`, `open-carry`, `open-humanoid-base`, `open-fleet-interface`, `open-asset-catalogue`.
+- *Real hardware:* `assets-measure-bolt` and `assets-measure-connector` (an hour each with a real part and an instrument), `open-real-arm` (the test that says whether any of this holds).
+
+If what you want to do is not here, add an item for it in a pull request of its own.
+
 ## An item
 ```yaml
 ---
