@@ -6,8 +6,8 @@ milestone: v1
 priority: core
 needs: cpu
 size: small
-status: todo
-owner: ""
+status: done
+owner: spartacosan
 depends_on: []
 touches:
   - "scripts/power.py"
@@ -25,3 +25,11 @@ H2 is decided by a 95% interval of the paired difference excluding zero, with at
 
 ## Log
 <!-- Owner only. Newest last. Date and sign each entry. -->
+- 2026-11-30, spartacosan: done. `scripts/power.py` simulates H2's analysis for one task and one model: the same seeds with force off and on, and the 95% percentile-bootstrap interval of the mean paired difference above zero, by the rule of `solarbench.eval.stats.bootstrap_ci` (2,000 resamples, lower bound at index 50). 4,000 simulated experiments per cell, fixed seed, 150 s on a CPU. Checked against `bootstrap_ci` itself on ten samples: it agrees on the eight that are clearly decided (for example 3 gains of 30 never detected, 4 of 30 always) and on the two at the boundary within what 20 orderings can show (2/20 against 9%, 4/20 against 28%).
+- Smallest rise detected with 80% probability, by safe success with force off and by the correlation between a seed's two outcomes (0, 0.25, 0.5):
+  - **30 episodes:** off 0%: +18 points. Off 5%: +28, +23, +18. Off 10%: +32, +27, +19.
+  - **100 episodes:** off 0%: +6 points. Off 5%: +13, +11, +8. Off 10%: +16, +13, +11.
+- A rise from 10% to 30% is detected 48%, 59% and 85% of the time at 30 episodes and 94%, 99% and 100% at 100. The figures quoted in Why (47–61% and 95–99%) are reproduced at correlation 0 and at 100 episodes; at correlation 0.5 and 30 episodes this script gives more. Here correlation is the Pearson correlation of the two outcomes, which at 0.5 leaves almost no seed that succeeds only with force off; the outside simulation's model of correlation is not known.
+- With no true rise the interval lies above zero in 0–3% of experiments, as a one-sided 2.5% test should.
+- **More than one test.** H2 asks for a detection on each of two tasks, by at least one of two models. Under no effect anywhere that happens with probability at most (2 × 0.03)², under 0.4%, so no correction is needed to keep H2's false-positive rate below 5%. The cost is on the other side: with one model responding on each task and independent tasks, H2 is met with the square of the per-task probability, so 80% for H2 needs about 89% on each task.
+- **For the owner of `paper-prereg`, three options.** (a) 100 episodes in the cells H2 compares (R2, dial 1.0, force off and on, both models, both tasks: eight cells) and 30 elsewhere; H2 then sees a rise of 6 to 16 points on a task. (b) A cap of 100 with a sequential test, STEP for safe success, stopping early where the answer is clear. (c) Keep 30 and state in the hypotheses that H2 can only see a rise of 18 to 32 points on a task, so a null H2 does not show that force feedback does not help.
